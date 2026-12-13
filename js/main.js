@@ -26,11 +26,7 @@
 
   /* ---------- 1. Personalización (nombre y firma) ---------- */
   function personalizar() {
-    let nombre = '';
-    try {
-      nombre = new URLSearchParams(window.location.search).get('para') || '';
-    } catch (e) { /* sin parámetros */ }
-    nombre = (nombre || CFG.NOMBRE || '').trim().slice(0, 40);
+    const nombre = (CFG.NOMBRE || 'Helem').trim().slice(0, 40);
 
     if (nombre) {
       $('#etiquetaTexto').textContent = `Feliz cumpleaños, ${nombre}`;
@@ -507,7 +503,16 @@
     iniciarPastel(confeti);
 
     const btnConfeti = $('#btnConfeti');
-    if (btnConfeti) btnConfeti.addEventListener('click', () => confeti.lanzar());
+    if (btnConfeti) btnConfeti.addEventListener('click', () => {
+      confeti.lanzar();
+      if (!reducir) {
+        document.body.classList.add('fuegos');
+        [0.2, 0.5, 0.8].forEach((x, i) => {
+          setTimeout(() => fx.rafaga(window.innerWidth * x, window.innerHeight * (0.25 + (i % 2) * 0.12), 24), i * 260);
+        });
+        setTimeout(() => document.body.classList.remove('fuegos'), 2600);
+      }
+    });
 
     /* Corazones al tocar cualquier parte (después de abrir la carta) */
     document.addEventListener('click', (e) => {

@@ -4,15 +4,15 @@
    ============================================================ */
 
 :root {
-  --noche: #12041e;
-  --ciruela: #2b0a3d;
-  --vino: #5b1450;
-  --rosa: #ff8fab;
-  --rosa-claro: #ffc2d1;
-  --oro: #f6d6a8;
-  --crema: #fff3f6;
-  --texto: #f8e8ee;
-  --suave: rgba(255, 240, 246, 0.72);
+  --noche: #061520;
+  --ciruela: #102c3c;
+  --vino: #175a58;
+  --rosa: #f3a6c8;
+  --rosa-claro: #c3f3dc;
+  --oro: #f4dfaa;
+  --crema: #f1fff7;
+  --texto: #e9f8f4;
+  --suave: rgba(225, 248, 240, 0.76);
   --cristal: rgba(255, 255, 255, 0.05);
   --borde: rgba(255, 255, 255, 0.1);
 
@@ -52,10 +52,56 @@ body::before {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(1100px 700px at 12% -8%, rgba(110, 28, 100, 0.65), transparent 60%),
-    radial-gradient(900px 650px at 105% 28%, rgba(70, 36, 130, 0.5), transparent 62%),
-    radial-gradient(1000px 700px at -5% 105%, rgba(140, 34, 90, 0.45), transparent 60%),
-    linear-gradient(180deg, #16062a 0%, #12041e 100%);
+    radial-gradient(1100px 700px at 12% -8%, rgba(29, 132, 125, 0.48), transparent 60%),
+    radial-gradient(900px 650px at 105% 28%, rgba(83, 105, 167, 0.36), transparent 62%),
+    radial-gradient(1000px 700px at -5% 105%, rgba(123, 68, 129, 0.3), transparent 60%),
+    linear-gradient(180deg, #09202c 0%, #061520 100%);
+}
+
+/* Ondas de aurora boreal sobre el cielo nocturno */
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  inset: -18% -20% auto;
+  height: 62vh;
+  opacity: .45;
+  filter: blur(38px);
+  background: linear-gradient(112deg, transparent 16%, rgba(59, 222, 170, .24) 30%, rgba(93, 215, 191, .38) 42%, rgba(145, 114, 208, .3) 56%, rgba(215, 117, 177, .2) 68%, transparent 82%);
+  transform: rotate(-8deg);
+  animation: aurora 16s ease-in-out infinite alternate;
+}
+
+.hero { isolation: isolate; }
+.hero::after {
+  content: '🌷  ✦  🌷  ✦  🌷';
+  display: block;
+  position: absolute;
+  z-index: -1;
+  bottom: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  letter-spacing: .55em;
+  opacity: .48;
+  filter: drop-shadow(0 0 18px rgba(89, 224, 180, .5));
+  white-space: nowrap;
+}
+
+.hero-dedicatoria {
+  margin: 1rem auto 0;
+  color: var(--rosa-claro);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+  font-style: italic;
+  opacity: 0;
+}
+body.abierta .hero-dedicatoria { animation: aparece 1.2s ease 1.4s both; }
+
+@keyframes aurora {
+  from { transform: translateX(-4%) rotate(-8deg) scaleY(.92); opacity: .32; }
+  to { transform: translateX(5%) rotate(-2deg) scaleY(1.13); opacity: .56; }
 }
 
 body.bloqueado {

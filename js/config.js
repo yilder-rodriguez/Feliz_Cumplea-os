@@ -5,7 +5,7 @@ window.CONFIG_CUMPLE = {
   // Nombre de ella. Si lo dejas vacío, la página funciona igual.
   // Ejemplo: NOMBRE: 'Valentina'
   // Aparece en la portada ("Para Valentina") y en el saludo ("Feliz cumpleaños, Valentina").
-  NOMBRE: '',
+  NOMBRE: 'Helem',
 
   // Firma opcional al final de la página. Ejemplo: FIRMA: 'Yilder'
   FIRMA: '',
