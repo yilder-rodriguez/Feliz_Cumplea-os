@@ -1,0 +1,2 @@
+Pon aqui tu cancion en formato MP3 (por ejemplo musica.mp3).
+Luego abre js/config.js y escribe: MUSICA: 'assets/musica.mp3'

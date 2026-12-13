@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feliz cumpleaños ❤️</title>
+  <meta name="description" content="Una carta de cumpleaños hecha con cariño.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14051f">
+  <meta property="og:title" content="Para alguien que sigue siendo especial ❤️">
+  <meta property="og:description" content="Una carta de cumpleaños hecha con cariño.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+  <!-- Bootstrap 5 + Bootstrap Icons (incluidos en /vendor, funcionan sin internet) -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Si el navegador tiene JavaScript desactivado, la carta se muestra completa -->
+  <noscript>
+    <style>
+      #portada { display: none !important; }
+      body.bloqueado { overflow: auto !important; height: auto !important; }
+      .reveal, .pal, .hero-etiqueta, .pista-scroll { opacity: 1 !important; transform: none !important; }
+      .parrafo::before { transform: scale(1) !important; }
+      .resalta { background-size: 100% 100% !important; }
+    </style>
+  </noscript>
+</head>
+
+<body class="bloqueado">
+
+  <!-- Capas de fondo y efectos -->
+  <canvas id="fondo" aria-hidden="true"></canvas>
+  <canvas id="confeti" aria-hidden="true"></canvas>
+  <div id="progreso" aria-hidden="true"></div>
+
+  <!-- ============ PORTADA: el sobre ============ -->
+  <section id="portada" aria-label="Portada de la carta">
+    <div class="portada-contenido text-center">
+      <p class="portada-etiqueta" id="portadaEtiqueta">Una carta para ti</p>
+
+      <div class="sobre" id="sobre">
+        <div class="sobre-fondo"></div>
+        <div class="sobre-carta" aria-hidden="true">
+          <i class="bi bi-heart-fill"></i>
+          <span></span><span></span><span class="corta"></span>
+        </div>
+        <div class="sobre-frente"></div>
+        <div class="sobre-tapa"></div>
+        <button class="sello" id="btnAbrir" type="button" aria-label="Abrir la carta">
+          <i class="bi bi-heart-fill"></i>
+        </button>
+      </div>
+
+      <p class="portada-ayuda">Toca el sello para abrir</p>
+    </div>
+  </section>
+
+  <!-- Botón de música (solo aparece si configuras una canción) -->
+  <button id="btnMusica" class="btn-musica" type="button" hidden aria-label="Activar o silenciar la música" aria-pressed="false">
+    <i class="bi bi-volume-mute-fill"></i>
+  </button>
+  <audio id="musica" loop preload="none"></audio>
+
+  <!-- ============ INICIO ============ -->
+  <header id="inicio" class="hero">
+    <div class="container text-center">
+      <p class="hero-etiqueta">
+        <i class="bi bi-stars"></i>
+        <span id="etiquetaTexto">Feliz cumpleaños</span>
+        <i class="bi bi-stars"></i>
+      </p>
+
+      <h1 class="hero-titulo">
+        <span class="pal" style="--i:0">Para</span>
+        <span class="pal" style="--i:1">alguien</span>
+        <span class="pal" style="--i:2">que</span>
+        <span class="pal" style="--i:3">sigue</span>
+        <span class="pal" style="--i:4">siendo</span>
+        <span class="pal" style="--i:5"><span class="brillo">especial.</span></span>
+        <span class="pal" style="--i:6"><span class="latido">❤️</span></span>
+      </h1>
+
+      <a href="#carta" class="pista-scroll" aria-label="Seguir leyendo la carta">
+        <span>Léela con calma</span>
+        <i class="bi bi-chevron-double-down"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- ============ LA CARTA ============ -->
+  <main id="carta" class="carta">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-9 col-xl-8">
+
+          <article class="linea-tiempo">
+
+            <p class="parrafo parrafo-inicio reveal">
+              Hoy es un día especial, porque es el día en que nació una persona que, sin darse cuenta, llegó a ocupar un lugar muy bonito en mi vida.
+            </p>
+
+            <p class="parrafo reveal">
+              No sé exactamente por dónde empezar, porque hay muchas cosas que quisiera decirte y a veces las palabras se quedan cortas cuando se trata de expresar lo que uno lleva dentro.
+            </p>
+
+            <p class="parrafo reveal">
+              Quiero que sepas que te tengo un cariño enorme. Quizás hubo momentos en los que no supe demostrarlo, momentos en los que me alejé y dejé de hablarte. No fue porque dejaras de importarme, ni porque quisiera que desaparecieras de mi vida. Simplemente estaba pasando por muchas cosas, tenía demasiados pensamientos, responsabilidades y situaciones familiares que no sabía cómo manejar. Y, entre tantas cosas, terminé alejándome de alguien con quien realmente no quería perder el contacto.
+            </p>
+
+            <p class="parrafo reveal">
+              Cuando volvimos a hablar, pensé que quizás todo aquello que había sentido ya había quedado atrás, que simplemente sería volver a conversar como antes. Pero con el tiempo entendí que hay sentimientos que no desaparecen tan fácilmente.
+            </p>
+
+            <p class="parrafo reveal">
+              No sé qué nos depare el tiempo, ni qué lugar tendremos en la vida del otro más adelante, pero sí sé algo: <span class="resalta">me alegra muchísimo haberte conocido</span> y poder coincidir contigo en esta vida.
+            </p>
+
+            <p class="parrafo reveal">
+              Hoy no quiero hablarte de distancias, de lo que pasó ni de lo que pudo haber sido. Hoy quiero desearte un cumpleaños precioso.
+            </p>
+
+            <p class="parrafo reveal">
+              Deseo que la vida te regale muchísimas razones para sonreír, que cumplas cada uno de tus sueños, que nunca te falten personas que te quieran de verdad y que encuentres felicidad incluso en los días más sencillos.
+            </p>
+
+            <p class="parrafo reveal">
+              Ojalá nunca pierdas esa esencia que te hace ser tú. Que este nuevo año de vida esté lleno de experiencias bonitas, oportunidades, aprendizajes y momentos que algún día recuerdes con una sonrisa.
+            </p>
+
+            <p class="parrafo reveal">
+              Y si pudiera pedir algo por ti, sería que <span class="resalta">la vida siempre te trate bonito</span>, incluso en aquellos días en los que las cosas no salgan como esperas.
+            </p>
+
+            <p class="parrafo reveal">
+              Gracias por haber llegado a mi vida, por los momentos compartidos y por seguir siendo alguien tan especial para mí.
+            </p>
+
+            <p class="parrafo reveal">
+              Espero que la vida te regale muchísimas cosas bonitas, porque de verdad <span class="resalta">mereces ser feliz</span>.
+            </p>
+
+            <p class="parrafo parrafo-clave reveal">
+              <i class="bi bi-heart-fill clave-icono" aria-hidden="true"></i>
+              Y nunca olvides algo: te quiero muchote, muchísimo más de lo que a veces consigo expresar con palabras. ❤️
+            </p>
+
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ CIERRE ============ -->
+  <section id="cierre" class="cierre">
+    <div class="container text-center">
+      <h2 class="cierre-texto reveal">
+        <span class="cierre-script">Feliz cumpleaños.</span>
+        <span class="cierre-serif">Que la vida siempre te trate bonito. ❤️</span>
+      </h2>
+
+      <button id="btnConfeti" class="btn btn-cariño reveal" type="button">
+        <i class="bi bi-balloon-heart-fill"></i> Lanzar confeti
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ EL PASTEL ============ -->
+  <section id="regalo" class="regalo">
+    <div class="container text-center">
+      <h3 class="regalo-titulo reveal">Pide un deseo</h3>
+      <p class="regalo-sub reveal">Piénsalo bien, y luego sopla las velitas.</p>
+
+      <div class="pastel reveal" id="pastel">
+        <svg viewBox="0 0 240 250" role="img" aria-label="Un pastel de cumpleaños con tres velitas encendidas">
+          <defs>
+            <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff9bb5"/>
+              <stop offset="1" stop-color="#e5567f"/>
+            </linearGradient>
+            <linearGradient id="gTope" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd3de"/>
+              <stop offset="1" stop-color="#ff9bb5"/>
+            </linearGradient>
+            <radialGradient id="gBrillo" cx="50%" cy="60%" r="60%">
+              <stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="gLlama" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#ff9f43"/>
+              <stop offset=".55" stop-color="#ffd166"/>
+              <stop offset="1" stop-color="#fff6c9"/>
+            </linearGradient>
+          </defs>
+
+          <!-- plato -->
+          <ellipse cx="120" cy="226" rx="106" ry="13" fill="#f4dce6" opacity=".92"/>
+          <ellipse cx="120" cy="222" rx="96" ry="10" fill="#ffffff" opacity=".35"/>
+
+          <!-- piso de abajo -->
+          <rect x="30" y="160" width="180" height="62" rx="15" fill="url(#gBase)"/>
+          <path d="M30 170 Q30 158 44 158 H196 Q210 158 210 170 V176 Q205 188 198 177 Q192 168 186 178 Q180 192 172 178 Q164 166 156 178 Q148 190 140 178 Q132 166 124 178 Q116 190 108 178 Q100 168 92 178 Q84 190 76 178 Q68 168 60 178 Q52 190 44 178 Q36 184 30 176 Z" fill="#fff4f7"/>
+
+          <!-- piso de arriba -->
+          <rect x="60" y="112" width="120" height="50" rx="13" fill="url(#gTope)"/>
+          <path d="M60 122 Q60 110 74 110 H166 Q180 110 180 122 V127 Q176 138 170 128 Q164 120 158 129 Q152 140 146 129 Q140 120 134 129 Q128 140 122 129 Q116 120 110 129 Q104 140 98 129 Q92 120 86 129 Q80 138 74 127 Q66 132 60 127 Z" fill="#fff4f7"/>
+
+          <!-- adornos -->
+          <g>
+            <circle cx="52" cy="200" r="3.2" fill="#f6d6a8"/>
+            <circle cx="78" cy="206" r="3.2" fill="#c8b6ff"/>
+            <circle cx="104" cy="199" r="3.2" fill="#f6d6a8"/>
+            <circle cx="136" cy="205" r="3.2" fill="#c8b6ff"/>
+            <circle cx="162" cy="199" r="3.2" fill="#f6d6a8"/>
+            <circle cx="188" cy="206" r="3.2" fill="#c8b6ff"/>
+            <circle cx="88" cy="150" r="2.8" fill="#c8b6ff"/>
+            <circle cx="120" cy="152" r="2.8" fill="#f6d6a8"/>
+            <circle cx="152" cy="150" r="2.8" fill="#c8b6ff"/>
+          </g>
+
+          <!-- velas -->
+          <g class="vela" data-vela="0" transform="translate(90 0)" tabindex="0" role="button" aria-label="Vela izquierda">
+            <circle class="brillo-llama" cx="0" cy="68" r="22" fill="url(#gBrillo)"/>
+            <rect x="-4.5" y="78" width="9" height="34" rx="2.5" fill="#ffc2d1"/>
+            <path d="M-4.5 86 H4.5 M-4.5 94 H4.5 M-4.5 102 H4.5" stroke="#fff" stroke-width="2.2" opacity=".8"/>
+            <line x1="0" y1="78" x2="0" y2="72" stroke="#5b3a4a" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="llama" d="M0 74 C5.5 68 6 60 0 52 C-6 60 -5.5 68 0 74 Z" fill="url(#gLlama)"/>
+            <circle class="humo" cx="0" cy="68" r="3" fill="#ffffff"/>
+          </g>
+
+          <g class="vela" data-vela="1" transform="translate(120 0)" tabindex="0" role="button" aria-label="Vela del centro">
+            <circle class="brillo-llama" cx="0" cy="58" r="24" fill="url(#gBrillo)"/>
+            <rect x="-4.5" y="68" width="9" height="44" rx="2.5" fill="#f6d6a8"/>
+            <path d="M-4.5 77 H4.5 M-4.5 86 H4.5 M-4.5 95 H4.5 M-4.5 104 H4.5" stroke="#fff" stroke-width="2.2" opacity=".8"/>
+            <line x1="0" y1="68" x2="0" y2="62" stroke="#5b3a4a" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="llama" d="M0 64 C5.5 58 6 50 0 42 C-6 50 -5.5 58 0 64 Z" fill="url(#gLlama)"/>
+            <circle class="humo" cx="0" cy="58" r="3" fill="#ffffff"/>
+          </g>
+
+          <g class="vela" data-vela="2" transform="translate(150 0)" tabindex="0" role="button" aria-label="Vela derecha">
+            <circle class="brillo-llama" cx="0" cy="68" r="22" fill="url(#gBrillo)"/>
+            <rect x="-4.5" y="78" width="9" height="34" rx="2.5" fill="#c8b6ff"/>
+            <path d="M-4.5 86 H4.5 M-4.5 94 H4.5 M-4.5 102 H4.5" stroke="#fff" stroke-width="2.2" opacity=".8"/>
+            <line x1="0" y1="78" x2="0" y2="72" stroke="#5b3a4a" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="llama" d="M0 74 C5.5 68 6 60 0 52 C-6 60 -5.5 68 0 74 Z" fill="url(#gLlama)"/>
+            <circle class="humo" cx="0" cy="68" r="3" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+
+      <button id="btnSoplar" class="btn btn-cariño" type="button">
+        <i class="bi bi-wind"></i> <span>Soplar las velas</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="pie text-center">
+    <p class="mb-1"><i class="bi bi-heart-fill"></i> Hecho con cariño, solo para ti</p>
+    <p class="firma mb-0" id="firma" hidden></p>
+  </footer>
+
+  <!-- Aviso flotante (Bootstrap Toast) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="toastDeseo" class="toast toast-cariño" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="4200">
+      <div class="toast-body text-center">✨ Que ese deseo se cumpla ✨</div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

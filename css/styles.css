@@ -1,0 +1,715 @@
+/* ============================================================
+   FELIZ CUMPLEAÑOS — estilos
+   Paleta: noche ciruela + rosa + oro suave
+   ============================================================ */
+
+:root {
+  --noche: #12041e;
+  --ciruela: #2b0a3d;
+  --vino: #5b1450;
+  --rosa: #ff8fab;
+  --rosa-claro: #ffc2d1;
+  --oro: #f6d6a8;
+  --crema: #fff3f6;
+  --texto: #f8e8ee;
+  --suave: rgba(255, 240, 246, 0.72);
+  --cristal: rgba(255, 255, 255, 0.05);
+  --borde: rgba(255, 255, 255, 0.1);
+
+  --script: 'Great Vibes', 'Brush Script MT', cursive;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ui: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --pad-linea: 36px;
+  --x-linea: 10px;
+
+  /* Bootstrap */
+  --bs-body-bg: var(--noche);
+  --bs-body-color: var(--texto);
+  --bs-body-font-family: var(--serif);
+}
+
+/* ---------- Base ---------- */
+html {
+  background: var(--noche);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--serif);
+  color: var(--texto);
+  background-color: transparent; /* el color de fondo lo da html + body::before */
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fondo de color fijo (detrás de todo) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, rgba(110, 28, 100, 0.65), transparent 60%),
+    radial-gradient(900px 650px at 105% 28%, rgba(70, 36, 130, 0.5), transparent 62%),
+    radial-gradient(1000px 700px at -5% 105%, rgba(140, 34, 90, 0.45), transparent 60%),
+    linear-gradient(180deg, #16062a 0%, #12041e 100%);
+}
+
+body.bloqueado {
+  overflow: hidden;
+  height: 100vh;
+}
+
+::selection {
+  background: rgba(255, 143, 171, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 3px;
+}
+
+#fondo,
+#confeti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#fondo { z-index: -1; }
+#confeti { z-index: 2000; }
+
+#progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 1500;
+  background: linear-gradient(90deg, var(--rosa), var(--oro));
+  box-shadow: 0 0 12px rgba(255, 143, 171, 0.8);
+}
+
+/* ============================================================
+   PORTADA — el sobre
+   ============================================================ */
+#portada {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: radial-gradient(900px 620px at 50% 42%, rgba(66, 20, 88, 0.9), rgba(18, 4, 30, 0.96) 70%);
+  transition: opacity 1.1s ease, transform 1.5s ease, visibility 0s linear 1.1s;
+}
+
+#portada.sale {
+  opacity: 0;
+  transform: scale(1.12);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.portada-etiqueta {
+  font-family: var(--script);
+  font-size: clamp(2.1rem, 8vw, 3.2rem);
+  color: var(--crema);
+  margin: 0;
+  text-shadow: 0 0 28px rgba(255, 143, 171, 0.5);
+}
+
+.portada-ayuda {
+  font-family: var(--ui);
+  font-size: 0.82rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--suave);
+  margin: 0;
+  animation: titila 2.4s ease-in-out infinite;
+}
+
+.sobre {
+  position: relative;
+  width: min(76vw, 330px);
+  aspect-ratio: 4 / 3;
+  margin: 2.6rem auto 2.2rem;
+  perspective: 1000px;
+  cursor: pointer;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.5));
+  animation: flotar 5s ease-in-out infinite;
+}
+
+.sobre > div {
+  position: absolute;
+  inset: 0;
+}
+
+.sobre-fondo {
+  background: linear-gradient(160deg, #b53a63, #86204a);
+  border-radius: 10px;
+}
+
+.sobre-carta {
+  inset: 9% 7% auto 7% !important;
+  height: 82%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9%;
+  padding: 9% 12%;
+  background: linear-gradient(#fffaf4, #fbe5ec);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 1s cubic-bezier(0.3, 0.8, 0.3, 1) 0.4s;
+}
+
+.sobre-carta i {
+  color: #e5567f;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.sobre-carta span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(134, 32, 74, 0.2);
+}
+
+.sobre-carta span.corta { width: 55%; }
+
+.sobre-frente {
+  z-index: 2;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #e0527c, #bd3765);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.sobre-frente::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.16), transparent 38%),
+    linear-gradient(240deg, rgba(255, 255, 255, 0.1), transparent 38%);
+}
+
+.sobre-tapa {
+  bottom: auto !important;
+  height: 58%;
+  z-index: 3;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #f470a0, #d24673);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.45s;
+}
+
+.sobre.abierto .sobre-tapa {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.sobre.abierto .sobre-carta {
+  transform: translateY(-58%);
+}
+
+.sello {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  z-index: 5;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #ffe4ec;
+  font-size: 1.5rem;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #ff6b8f, #b3173f 72%);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.4),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.28),
+    inset 0 3px 6px rgba(255, 255, 255, 0.35);
+  transform: translate(-50%, -50%);
+  animation: pulsoSello 1.8s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.sobre.abierto .sello {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0 4rem;
+}
+
+.hero-etiqueta {
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin: 0;
+  opacity: 0;
+}
+
+.hero-etiqueta i { color: var(--rosa); margin: 0 0.5rem; }
+
+.hero-titulo {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 10.5vw, 5.9rem);
+  line-height: 1.2;
+  color: var(--crema);
+  text-shadow: 0 0 38px rgba(255, 143, 171, 0.45);
+  max-width: 12em;
+  margin: 1.4rem auto 0;
+  text-wrap: balance;
+}
+
+.pal {
+  display: inline-block;
+  opacity: 0;
+}
+
+.brillo {
+  display: inline-block;
+  padding: 0 0.08em;
+  background: linear-gradient(110deg, #ffd7e3 0%, #ff8fab 30%, #f6d6a8 50%, #ff8fab 70%, #ffd7e3 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: brilloTexto 6s linear infinite;
+}
+
+.latido {
+  display: inline-block;
+  font-size: 0.8em;
+  animation: latido 1.6s ease-in-out infinite;
+  text-shadow: none;
+}
+
+.pista-scroll {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 3.4rem;
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--suave);
+  opacity: 0;
+}
+
+.pista-scroll:hover { color: var(--crema); }
+.pista-scroll i { font-size: 1.5rem; animation: rebote 1.8s ease-in-out infinite; }
+
+/* Entrada del hero tras abrir el sobre */
+body.abierta .hero-etiqueta { animation: aparece 1.2s ease 0.1s both; }
+
+body.abierta .pal {
+  animation: palabra 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 0.16s + 0.35s) both;
+}
+
+body.abierta .pista-scroll { animation: aparece 1.4s ease 2.4s both; }
+
+/* ============================================================
+   LA CARTA
+   ============================================================ */
+.carta { padding: 3rem 0 2rem; }
+
+.linea-tiempo {
+  position: relative;
+  padding-left: var(--pad-linea);
+}
+
+.linea-tiempo::before {
+  content: '';
+  position: absolute;
+  left: var(--x-linea);
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 143, 171, 0.6) 6%, rgba(246, 214, 168, 0.45) 94%, transparent);
+}
+
+.parrafo {
+  position: relative;
+  margin: 0 0 2.1rem;
+  padding: 1.5rem 1.6rem 1.5rem 1.8rem;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.42rem);
+  line-height: 1.75;
+  color: var(--texto);
+  background: var(--cristal);
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* punto brillante sobre la línea */
+.parrafo::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: calc(var(--x-linea) + 1px - var(--pad-linea) - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--rosa);
+  box-shadow: 0 0 0 5px rgba(255, 143, 171, 0.16), 0 0 18px rgba(255, 143, 171, 0.9);
+  transform: scale(0);
+  transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s;
+}
+
+.parrafo.visible::before { transform: scale(1); }
+
+.parrafo-inicio {
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  border-color: rgba(246, 214, 168, 0.3);
+}
+
+.parrafo-clave {
+  margin-top: 1rem;
+  padding: 2.3rem 1.6rem;
+  text-align: center;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3.2vw, 1.85rem);
+  background: linear-gradient(135deg, rgba(255, 143, 171, 0.17), rgba(246, 214, 168, 0.1));
+  border-color: rgba(255, 194, 209, 0.38);
+  box-shadow: 0 0 70px rgba(255, 143, 171, 0.2);
+}
+
+.clave-icono {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 2rem;
+  color: var(--rosa);
+  animation: latido 1.6s ease-in-out infinite;
+}
+
+/* Subrayado que se dibuja al aparecer */
+.resalta {
+  font-style: italic;
+  color: #fff;
+  background: linear-gradient(transparent 62%, rgba(255, 143, 171, 0.42) 62%) no-repeat 0 0 / 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 1.4s ease 0.6s;
+}
+
+.parrafo.visible .resalta { background-size: 100% 100%; }
+
+/* ---------- Aparición al hacer scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   CIERRE
+   ============================================================ */
+.cierre { padding: 4.5rem 0 2.5rem; }
+
+.cierre-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 2.4rem;
+  font-weight: 400;
+}
+
+.cierre-script {
+  font-family: var(--script);
+  font-size: clamp(3.2rem, 13vw, 6.6rem);
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 0 44px rgba(255, 143, 171, 0.6);
+}
+
+.cierre-serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 4.2vw, 2.3rem);
+  color: var(--rosa-claro);
+}
+
+/* ============================================================
+   EL PASTEL
+   ============================================================ */
+.regalo { padding: 3rem 0 5rem; }
+
+.regalo-titulo {
+  margin: 0;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 3.8rem);
+  color: var(--crema);
+  text-shadow: 0 0 30px rgba(255, 143, 171, 0.45);
+}
+
+.regalo-sub {
+  margin: 0.4rem 0 0;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--suave);
+}
+
+.pastel {
+  width: min(78vw, 300px);
+  margin: 1.4rem auto 1.8rem;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.42));
+}
+
+.pastel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.vela { cursor: pointer; outline: none; }
+.vela:focus-visible { outline: 2px dashed var(--oro); outline-offset: 4px; }
+
+.llama {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: parpadeo 1.3s ease-in-out infinite;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.vela[data-vela='1'] .llama { animation-delay: -0.45s; }
+.vela[data-vela='2'] .llama { animation-delay: -0.9s; }
+
+.brillo-llama { animation: respira 2.2s ease-in-out infinite; transition: opacity 0.35s ease; }
+
+.humo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pastel.sopla .vela:not(.apagada) .llama { animation: soplo 0.6s ease-in forwards; }
+
+.vela.apagada .llama { opacity: 0; transform: scale(0.15) translateY(6px); animation: none; }
+.vela.apagada .brillo-llama { opacity: 0; animation: none; }
+.vela.apagada .humo { animation: humo 1.8s ease-out forwards; }
+
+/* ---------- Botones ---------- */
+.btn-cariño {
+  --bs-btn-color: #35092b;
+  --bs-btn-hover-color: #35092b;
+  --bs-btn-active-color: #35092b;
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  padding: 0.85rem 1.9rem;
+  font-family: var(--ui);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  background-image: linear-gradient(135deg, #ffa8c0, #ff5f8f);
+  box-shadow: 0 10px 30px rgba(255, 95, 143, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-cariño:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 38px rgba(255, 95, 143, 0.5);
+  filter: brightness(1.05);
+}
+
+.btn-cariño:active { transform: scale(0.97); }
+.btn-cariño i { margin-right: 0.35rem; }
+
+.btn-musica {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  z-index: 1100;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  color: var(--crema);
+  font-size: 1.2rem;
+  background: rgba(30, 8, 44, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-musica[hidden] { display: none; }
+.btn-musica:hover { transform: scale(1.08); background: rgba(60, 16, 80, 0.7); }
+.btn-musica.sonando { color: var(--rosa); box-shadow: 0 0 18px rgba(255, 143, 171, 0.5); }
+
+/* ---------- Toast ---------- */
+.toast-cariño {
+  --bs-toast-bg: rgba(30, 8, 44, 0.92);
+  --bs-toast-color: var(--crema);
+  --bs-toast-border-color: rgba(255, 194, 209, 0.35);
+  --bs-toast-border-radius: 999px;
+  font-family: var(--ui);
+  font-weight: 500;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  padding: 2rem 1rem 3rem;
+  font-family: var(--ui);
+  font-size: 0.92rem;
+  color: var(--suave);
+}
+
+.pie i { color: var(--rosa); margin-right: 0.3rem; }
+
+.firma {
+  font-family: var(--script);
+  font-size: 2.2rem;
+  color: var(--crema);
+}
+
+.firma[hidden] { display: none; }
+
+/* ============================================================
+   ANIMACIONES
+   ============================================================ */
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes pulsoSello {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes titila {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes aparece {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes palabra {
+  from { opacity: 0; transform: translateY(26px) scale(0.96); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes brilloTexto {
+  to { background-position: 220% center; }
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.2); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.14); }
+  70% { transform: scale(1); }
+}
+
+@keyframes rebote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+@keyframes parpadeo {
+  0%, 100% { transform: scale(1, 1) rotate(-1.5deg); }
+  25% { transform: scale(0.94, 1.07) rotate(1.5deg); }
+  50% { transform: scale(1.04, 0.96) rotate(-0.5deg); }
+  75% { transform: scale(0.96, 1.04) rotate(2deg); }
+}
+
+@keyframes respira {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes soplo {
+  to { transform: rotate(26deg) scale(0.8, 0.55); }
+}
+
+@keyframes humo {
+  0% { opacity: 0.32; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-38px) scale(3); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 575.98px) {
+  :root {
+    --pad-linea: 26px;
+    --x-linea: 6px;
+  }
+
+  .parrafo { padding: 1.25rem 1.15rem 1.25rem 1.3rem; border-radius: 18px; margin-bottom: 1.6rem; }
+  .parrafo::before { top: 1.7rem; }
+  .hero { padding-top: 4rem; }
+}
+
+/* ============================================================
+   MENOS MOVIMIENTO (accesibilidad)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal, .pal, .hero-etiqueta, .pista-scroll { opacity: 1; transform: none; }
+}
